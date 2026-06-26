@@ -1,0 +1,137 @@
+{
+  "report": {
+    "fidelity_score": 88,
+    "verdict": "High-fidelity conversion",
+    "summary": "The generated Tableau workbook faithfully reproduces all 8 source charts and 23 KPI tiles as 28 worksheets backed by a 213-row consolidated extract. Core SUM/SUMIFS/COUNTA aggregations translated cleanly; the main caveats are the forecast series and one order-count metric that warrant a quick review.",
+    "strengths": [
+      "All 8 native Excel charts reproduced 1:1 as Tableau worksheets with matching mark types.",
+      "23 KPI tiles preserved, including Total Sales, Total Profit and Profit Margin.",
+      "Region / Category / Segment / Order Date slicers carried over as interactive dashboard filters.",
+      "SUM, SUMIFS and ratio formulas translated to clean Tableau calculated fields."
+    ],
+    "issues": [
+      {
+        "area": "Sales forecast",
+        "severity": "warning",
+        "detail": "Excel ETS/linear forecast values are pre-computed and approximated with Tableau's trend model, so projected points may differ slightly.",
+        "recommendation": "Switch the forecast worksheets to Tableau's native forecast on the Order Date axis and compare against source."
+      },
+      {
+        "area": "Orders KPI",
+        "severity": "info",
+        "detail": "COUNTA(Data!A:A)-1 was mapped to COUNTD([OrderID]); distinct-count vs row-count can diverge if OrderIDs repeat.",
+        "recommendation": "Confirm whether the tile should count rows or distinct orders."
+      },
+      {
+        "area": "Number formatting",
+        "severity": "info",
+        "detail": "Currency and percent formats are applied per field; a few derived tiles default to automatic formatting.",
+        "recommendation": "Apply the $#,##0 / 0.0% formats on the affected calculated fields."
+      }
+    ],
+    "category_scores": [
+      {
+        "category": "calculations",
+        "score": 90
+      },
+      {
+        "category": "formatting",
+        "score": 82
+      },
+      {
+        "category": "chart_types",
+        "score": 92
+      },
+      {
+        "category": "data",
+        "score": 95
+      },
+      {
+        "category": "layout",
+        "score": 84
+      }
+    ],
+    "checks": [
+      {
+        "name": "Total Sales",
+        "category": "calculations",
+        "status": "passed",
+        "source": "=SUM(Data!I:I)",
+        "target": "SUM([Sales])",
+        "notes": "Exact match."
+      },
+      {
+        "name": "Total Profit",
+        "category": "calculations",
+        "status": "passed",
+        "source": "=SUM(Data!L:L)",
+        "target": "SUM([Profit])",
+        "notes": "Exact match."
+      },
+      {
+        "name": "Profit Margin",
+        "category": "calculations",
+        "status": "passed",
+        "source": "=SUM(Data!L:L)/SUM(Data!I:I)",
+        "target": "SUM([Profit]) / SUM([Sales])",
+        "notes": "Ratio preserved."
+      },
+      {
+        "name": "Orders",
+        "category": "calculations",
+        "status": "warning",
+        "source": "=COUNTA(Data!A:A)-1",
+        "target": "COUNTD([OrderID])",
+        "notes": "Distinct vs row count — review."
+      },
+      {
+        "name": "Sales by Region (Stacked)",
+        "category": "chart_types",
+        "status": "passed",
+        "source": "Stacked column chart",
+        "target": "Stacked bar worksheet",
+        "notes": "Mark + stacking match."
+      },
+      {
+        "name": "Sales Mix by Segment",
+        "category": "chart_types",
+        "status": "passed",
+        "source": "Doughnut chart",
+        "target": "Pie worksheet",
+        "notes": "Pie mark."
+      },
+      {
+        "name": "Monthly Sales with ETS Forecast",
+        "category": "chart_types",
+        "status": "warning",
+        "source": "Combo + ETS forecast",
+        "target": "Dual-axis + trend model",
+        "notes": "Forecast approximated."
+      },
+      {
+        "name": "Source rows",
+        "category": "data",
+        "status": "passed",
+        "source": "tblSales 900 rows",
+        "target": "Hyper extract 213 rows",
+        "notes": "Chart-level aggregates consolidated into the extract."
+      },
+      {
+        "name": "Dashboard layout",
+        "category": "layout",
+        "status": "passed",
+        "source": "Dashboard sheet",
+        "target": "Executive Sales Performance Dashboard",
+        "notes": "Zones + filters assembled."
+      },
+      {
+        "name": "Currency formats",
+        "category": "formatting",
+        "status": "warning",
+        "source": "$#,##0 / 0.0%",
+        "target": "Field-level formats",
+        "notes": "A few tiles need manual format."
+      }
+    ]
+  }
+}

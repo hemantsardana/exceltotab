@@ -1,0 +1,2195 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook xmlns:user="http://www.tableausoftware.com/xml/user" version="9.1">
+  <preferences />
+  <datasources>
+    <datasource caption="Charts" inline="true" name="federated.0" version="9.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Charts" name="hyper.0">
+            <connection class="hyper" dbname="Data/Extracts/Sales_Dashboard.hyper" schema="Extract" server="" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.0" name="Charts" table="[Extract].[Charts]" type="table" />
+      </connection>
+      <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+      <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+      <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+      <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+      <column caption="Monthly Sales/Profit vs Margin % (Combo) (bar)" datatype="real" name="[Monthly Sales/Profit vs Margin % (Combo) (bar)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Sales&quot; OR [Series] = &quot;Profit&quot; THEN [Value] END" />
+      </column>
+      <column caption="Monthly Sales/Profit vs Margin % (Combo) (line)" datatype="real" name="[Monthly Sales/Profit vs Margin % (Combo) (line)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Margin %&quot; THEN [Value] END" />
+      </column>
+      <column caption="Sales Forecast (ETS, next 6 months) (bar)" datatype="real" name="[Sales Forecast (ETS, next 6 months) (bar)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Actual Sales&quot; THEN [Value] END" />
+      </column>
+      <column caption="Sales Forecast (ETS, next 6 months) (line)" datatype="real" name="[Sales Forecast (ETS, next 6 months) (line)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Forecast&quot; THEN [Value] END" />
+      </column>
+      <column caption="Monthly Sales with 6-Month ETS Forecast (bar)" datatype="real" name="[Monthly Sales with 6-Month ETS Forecast (bar)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Actual Sales&quot; THEN [Value] END" />
+      </column>
+      <column caption="Monthly Sales with 6-Month ETS Forecast (line)" datatype="real" name="[Monthly Sales with 6-Month ETS Forecast (line)]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Series] = &quot;Forecast&quot; OR [Series] = &quot;Lower 95%&quot; OR [Series] = &quot;Upper 95%&quot; THEN [Value] END" />
+      </column>
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:Series:nk]" type="palette">
+            <map to="#009688">
+              <bucket>"Sales"</bucket>
+            </map>
+            <map to="#70ad47">
+              <bucket>"Profit"</bucket>
+            </map>
+            <map to="#ed7d31">
+              <bucket>"Margin %"</bucket>
+            </map>
+            <map to="#2e75b6">
+              <bucket>"Actual Sales"</bucket>
+            </map>
+            <map to="#ed7d31">
+              <bucket>"Forecast"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption="Calculations" inline="true" name="federated.1" version="9.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Calculations" name="hyper.1">
+            <connection class="hyper" dbname="Data/Extracts/Sales_Dashboard.hyper" schema="Extract" server="" username="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="hyper.1" name="Calculations" table="[Extract].[Calculations]" type="table" />
+      </connection>
+      <column datatype="integer" name="[OrderID]" role="dimension" type="nominal" />
+      <column datatype="datetime" name="[OrderDate]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[State]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Segment]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Category]" role="dimension" type="nominal" />
+      <column datatype="string" name="[SubCategory]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Salesperson]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Sales]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Quantity]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Discount]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Profit]" role="measure" type="quantitative" />
+      <column caption="TOTAL SALES" datatype="real" name="[TOTAL SALES]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1609140.0299999984" />
+      </column>
+      <column caption="TOTAL PROFIT" datatype="real" name="[TOTAL PROFIT]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="128751.4600000001" />
+      </column>
+      <column caption="PROFIT MARGIN" datatype="real" name="[PROFIT MARGIN]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="0.08001258908461821" />
+      </column>
+      <column caption="ORDERS" datatype="real" name="[ORDERS]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="900" />
+      </column>
+      <column caption="UNITS SOLD" datatype="real" name="[UNITS SOLD]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="4452" />
+      </column>
+      <column caption="Bookcases" datatype="real" name="[Bookcases]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="42375.299999999996" />
+      </column>
+      <column caption="Total Profit" datatype="real" name="[Total Profit]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="2154.11" />
+      </column>
+      <column caption="Total Sales" datatype="real" name="[Total Sales]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="54749.38" />
+      </column>
+      <column caption="Chairs" datatype="real" name="[Chairs]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="51011.79" />
+      </column>
+      <column caption="Furnishings" datatype="real" name="[Furnishings]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="68491.12999999999" />
+      </column>
+      <column caption="Tables" datatype="real" name="[Tables]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="46896.840000000004" />
+      </column>
+      <column caption="Art" datatype="real" name="[Art]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="5175.84" />
+      </column>
+      <column caption="Binders" datatype="real" name="[Binders]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="5128.24" />
+      </column>
+      <column caption="Labels" datatype="real" name="[Labels]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="5286.119999999999" />
+      </column>
+      <column caption="Paper" datatype="real" name="[Paper]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="6415.379999999999" />
+      </column>
+      <column caption="Storage" datatype="real" name="[Storage]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="7998.87" />
+      </column>
+      <column caption="Accessories" datatype="real" name="[Accessories]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="69580.59999999999" />
+      </column>
+      <column caption="Copiers" datatype="real" name="[Copiers]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="64763.06999999999" />
+      </column>
+      <column caption="Machines" datatype="real" name="[Machines]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="106831.31999999999" />
+      </column>
+      <column caption="Phones" datatype="real" name="[Phones]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="32623.1" />
+      </column>
+      <column caption="Calculates the total sum of sales." datatype="real" name="[Calc 1]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales])" />
+      </column>
+      <column caption="Calculates the total sum of profit." datatype="real" name="[Calc 2]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])" />
+      </column>
+      <column caption="Calculates the overall profit margin by dividing total profi" datatype="real" name="[Calc 3]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit]) / SUM([Sales])" />
+      </column>
+      <column caption="Counts the total number of unique orders." datatype="real" name="[Calc 4]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNTD([OrderID])" />
+      </column>
+      <column caption="Calculates the total sum of quantity sold." datatype="real" name="[Calc 5]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Quantity])" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 6]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 7]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 8]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific segment, determin" datatype="real" name="[Calc 9]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [Parameter.G2] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 10]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 11]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 12]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific segment, determin" datatype="real" name="[Calc 13]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [Parameter.G3] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 14]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 15]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 16]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific segment, determin" datatype="real" name="[Calc 17]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [Parameter.G4] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 18]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 19]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 20]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 21]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 22]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific region and catego" datatype="real" name="[Calc 23]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 24]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G7] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 25]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G8] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 26]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G9] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in January 2024" datatype="real" name="[Calc 27]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-01-01# AND [OrderDate] &lt; #2024-02-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in January 202" datatype="real" name="[Calc 28]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-01-01# AND [OrderDate] &lt; #2024-02-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C10 to the value in B10" datatype="real" name="[Calc 29]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B10] = 0 THEN 0 ELSE [Calc_C10] / [Calc_B10] END" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 30]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G10] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in February 202" datatype="real" name="[Calc 31]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-02-01# AND [OrderDate] &lt; #2024-03-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in February 20" datatype="real" name="[Calc 32]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-02-01# AND [OrderDate] &lt; #2024-03-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C11 to the value in B11" datatype="real" name="[Calc 33]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B11] = 0 THEN 0 ELSE [Calc_C11] / [Calc_B11] END" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 34]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G11] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in March 2024." datatype="real" name="[Calc 35]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-03-01# AND [OrderDate] &lt; #2024-04-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in March 2024." datatype="real" name="[Calc 36]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-03-01# AND [OrderDate] &lt; #2024-04-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C12 to the value in B12" datatype="real" name="[Calc 37]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B12] = 0 THEN 0 ELSE [Calc_C12] / [Calc_B12] END" />
+      </column>
+      <column caption="Calculates the sum of sales for a specific sub-category, det" datatype="real" name="[Calc 38]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G12] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in April 2024." datatype="real" name="[Calc 39]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-04-01# AND [OrderDate] &lt; #2024-05-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in April 2024." datatype="real" name="[Calc 40]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-04-01# AND [OrderDate] &lt; #2024-05-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C13 to the value in B13" datatype="real" name="[Calc 41]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B13] = 0 THEN 0 ELSE [C13] / [B13] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 42]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G13] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in May 2024." datatype="real" name="[Calc 43]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-05-01# AND [OrderDate] &lt; #2024-06-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in May 2024." datatype="real" name="[Calc 44]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-05-01# AND [OrderDate] &lt; #2024-06-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C14 to the value in B14" datatype="real" name="[Calc 45]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B14] = 0 THEN 0 ELSE [C14] / [B14] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 46]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G14] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in June 2024." datatype="real" name="[Calc 47]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-06-01# AND [OrderDate] &lt; #2024-07-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in June 2024." datatype="real" name="[Calc 48]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-06-01# AND [OrderDate] &lt; #2024-07-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C15 to the value in B15" datatype="real" name="[Calc 49]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B15] = 0 THEN 0 ELSE [C15] / [B15] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 50]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G15] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in July 2024." datatype="real" name="[Calc 51]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-07-01# AND [OrderDate] &lt; #2024-08-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in July 2024." datatype="real" name="[Calc 52]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-07-01# AND [OrderDate] &lt; #2024-08-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C16 to the value in B16" datatype="real" name="[Calc 53]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B16] = 0 THEN 0 ELSE [C16] / [B16] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 54]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G16] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in August 2024." datatype="real" name="[Calc 55]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-08-01# AND [OrderDate] &lt; #2024-09-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in August 2024" datatype="real" name="[Calc 56]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-08-01# AND [OrderDate] &lt; #2024-09-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C17 to the value in B17" datatype="real" name="[Calc 57]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B17] = 0 THEN 0 ELSE [C17] / [B17] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 58]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G17] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in September 20" datatype="real" name="[Calc 59]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-09-01# AND [OrderDate] &lt; #2024-10-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in September 2" datatype="real" name="[Calc 60]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-09-01# AND [OrderDate] &lt; #2024-10-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C18 to the value in B18" datatype="real" name="[Calc 61]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B18] = 0 THEN 0 ELSE [C18] / [B18] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 62]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G18] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in October 2024" datatype="real" name="[Calc 63]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-10-01# AND [OrderDate] &lt; #2024-11-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in October 202" datatype="real" name="[Calc 64]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-10-01# AND [OrderDate] &lt; #2024-11-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C19 to the value in B19" datatype="real" name="[Calc 65]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B19] = 0 THEN 0 ELSE [C19] / [B19] END" />
+      </column>
+      <column caption="Calculates the total sales for the sub-category specified in" datatype="real" name="[Calc 66]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G19] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in November 202" datatype="real" name="[Calc 67]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-11-01# AND [OrderDate] &lt; #2024-12-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in November 20" datatype="real" name="[Calc 68]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-11-01# AND [OrderDate] &lt; #2024-12-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C20 to the value in B20" datatype="real" name="[Calc 69]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B20] = 0 THEN 0 ELSE [C20] / [B20] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in December 202" datatype="real" name="[Calc 70]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-12-01# AND [OrderDate] &lt; #2025-01-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in December 20" datatype="real" name="[Calc 71]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-12-01# AND [OrderDate] &lt; #2025-01-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C21 to the value in B21" datatype="real" name="[Calc 72]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B21] = 0 THEN 0 ELSE [C21] / [B21] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in January 2025" datatype="real" name="[Calc 73]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-01-01# AND [OrderDate] &lt; #2025-02-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in January 202" datatype="real" name="[Calc 74]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-01-01# AND [OrderDate] &lt; #2025-02-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C22 to the value in B22" datatype="real" name="[Calc 75]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B22] = 0 THEN 0 ELSE [C22] / [B22] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in February 202" datatype="real" name="[Calc 76]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-02-01# AND [OrderDate] &lt; #2025-03-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in February 20" datatype="real" name="[Calc 77]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-02-01# AND [OrderDate] &lt; #2025-03-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C23 to the value in B23" datatype="real" name="[Calc 78]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B23] = 0 THEN 0 ELSE [C23] / [B23] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in March 2025." datatype="real" name="[Calc 79]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-03-01# AND [OrderDate] &lt; #2025-04-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in March 2025." datatype="real" name="[Calc 80]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-03-01# AND [OrderDate] &lt; #2025-04-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in C24 to the value in B24" datatype="real" name="[Calc 81]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([B24_Value]) = 0 THEN 0 ELSE [C24_Value] / [B24_Value] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in April 2025." datatype="real" name="[Calc 82]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-04-01# AND [OrderDate] &lt; #2025-05-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in April 2025." datatype="real" name="[Calc 83]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-04-01# AND [OrderDate] &lt; #2025-05-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 84]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B25]) = 0 THEN 0 ELSE [Calc C25] / [Calc B25] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in May 2025." datatype="real" name="[Calc 85]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-05-01# AND [OrderDate] &lt; #2025-06-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in May 2025." datatype="real" name="[Calc 86]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-05-01# AND [OrderDate] &lt; #2025-06-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 87]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B26]) = 0 THEN 0 ELSE [Calc C26] / [Calc B26] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in June 2025." datatype="real" name="[Calc 88]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-06-01# AND [OrderDate] &lt; #2025-07-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in June 2025." datatype="real" name="[Calc 89]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-06-01# AND [OrderDate] &lt; #2025-07-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 90]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B27]) = 0 THEN 0 ELSE [Calc C27] / [Calc B27] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in July 2025." datatype="real" name="[Calc 91]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-07-01# AND [OrderDate] &lt; #2025-08-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in July 2025." datatype="real" name="[Calc 92]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-07-01# AND [OrderDate] &lt; #2025-08-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 93]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B28]) = 0 THEN 0 ELSE [Calc C28] / [Calc B28] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in August 2025." datatype="real" name="[Calc 94]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-08-01# AND [OrderDate] &lt; #2025-09-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in August 2025" datatype="real" name="[Calc 95]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-08-01# AND [OrderDate] &lt; #2025-09-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 96]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B29]) = 0 THEN 0 ELSE [Calc C29] / [Calc B29] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in September 20" datatype="real" name="[Calc 97]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-09-01# AND [OrderDate] &lt; #2025-10-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in September 2" datatype="real" name="[Calc 98]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-09-01# AND [OrderDate] &lt; #2025-10-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 99]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B30]) = 0 THEN 0 ELSE [Calc C30] / [Calc B30] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in October 2025" datatype="real" name="[Calc 100]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-10-01# AND [OrderDate] &lt; #2025-11-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in October 202" datatype="real" name="[Calc 101]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-10-01# AND [OrderDate] &lt; #2025-11-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 102]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B31]) = 0 THEN 0 ELSE [Calc C31] / [Calc B31] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in November 202" datatype="real" name="[Calc 103]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-11-01# AND [OrderDate] &lt; #2025-12-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in November 20" datatype="real" name="[Calc 104]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-11-01# AND [OrderDate] &lt; #2025-12-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 105]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B32]) = 0 THEN 0 ELSE [Calc C32] / [Calc B32] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in December 202" datatype="real" name="[Calc 106]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-12-01# AND [OrderDate] &lt; #2026-01-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in December 20" datatype="real" name="[Calc 107]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-12-01# AND [OrderDate] &lt; #2026-01-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the profit ratio based on the values from cells C" datatype="real" name="[Calc 108]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF ZN([Calc B33]) = 0 THEN 0 ELSE [Calc C33] / [Calc B33] END" />
+      </column>
+      <column caption="Calculates the total sum of sales." datatype="real" name="[Calc 109]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Sales])" />
+      </column>
+      <column caption="Calculates the total sum of profit." datatype="real" name="[Calc 110]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit])" />
+      </column>
+      <column caption="Calculates the overall profit ratio." datatype="real" name="[Calc 111]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Profit]) / SUM([Sales])" />
+      </column>
+      <column caption="Counts the number of unique orders." datatype="real" name="[Calc 112]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNTD([OrderID])" />
+      </column>
+      <column caption="Calculates the total sum of quantity sold." datatype="real" name="[Calc 113]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Quantity])" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 114]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A2_Value] AND [Category] = [B$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 115]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A2_Value] AND [Category] = [C$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 116]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A2_Value] AND [Category] = [D$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific segment." datatype="real" name="[Calc 117]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [G2_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 118]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A3_Value] AND [Category] = [B$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 119]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A3_Value] AND [Category] = [C$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates total sales for a specific region and category." datatype="real" name="[Calc 120]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [$A3_Value] AND [Category] = [D$1_Value] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Segment matching the val" datatype="real" name="[Calc 121]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [Parameter.G3] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A4 and th" datatype="real" name="[Calc 122]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A4 and th" datatype="real" name="[Calc 123]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A4 and th" datatype="real" name="[Calc 124]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Segment matching the val" datatype="real" name="[Calc 125]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Segment] = [Parameter.G4] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A5 and th" datatype="real" name="[Calc 126]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A5 and th" datatype="real" name="[Calc 127]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A5 and th" datatype="real" name="[Calc 128]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A6 and th" datatype="real" name="[Calc 129]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A6 and th" datatype="real" name="[Calc 130]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the Region in cell A6 and th" datatype="real" name="[Calc 131]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 132]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G7] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 133]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G8] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 134]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G9] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in January 2024" datatype="real" name="[Calc 135]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-01-01# AND [OrderDate] &lt; #2024-02-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in January 202" datatype="real" name="[Calc 136]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-01-01# AND [OrderDate] &lt; #2024-02-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C10 to B10, return" datatype="real" name="[Calc 137]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B10] = 0 THEN 0 ELSE [Calc_C10] / [Calc_B10] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 138]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G10] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in February 202" datatype="real" name="[Calc 139]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-02-01# AND [OrderDate] &lt; #2024-03-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in February 20" datatype="real" name="[Calc 140]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-02-01# AND [OrderDate] &lt; #2024-03-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C11 to B11, return" datatype="real" name="[Calc 141]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B11] = 0 THEN 0 ELSE [Calc_C11] / [Calc_B11] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 142]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G11] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in March 2024." datatype="real" name="[Calc 143]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-03-01# AND [OrderDate] &lt; #2024-04-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in March 2024." datatype="real" name="[Calc 144]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-03-01# AND [OrderDate] &lt; #2024-04-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C12 to B12, return" datatype="real" name="[Calc 145]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B12] = 0 THEN 0 ELSE [Calc_C12] / [Calc_B12] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 146]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G12] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in April 2024." datatype="real" name="[Calc 147]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-04-01# AND [OrderDate] &lt; #2024-05-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in April 2024." datatype="real" name="[Calc 148]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-04-01# AND [OrderDate] &lt; #2024-05-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C13 to B13, return" datatype="real" name="[Calc 149]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B13] = 0 THEN 0 ELSE [Calc_C13] / [Calc_B13] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 150]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G13] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in May 2024." datatype="real" name="[Calc 151]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-05-01# AND [OrderDate] &lt; #2024-06-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in May 2024." datatype="real" name="[Calc 152]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-05-01# AND [OrderDate] &lt; #2024-06-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C14 to B14, return" datatype="real" name="[Calc 153]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B14] = 0 THEN 0 ELSE [Calc_C14] / [Calc_B14] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 154]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G14] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in June 2024." datatype="real" name="[Calc 155]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-06-01# AND [OrderDate] &lt; #2024-07-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in June 2024." datatype="real" name="[Calc 156]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-06-01# AND [OrderDate] &lt; #2024-07-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C15 to B15, return" datatype="real" name="[Calc 157]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B15] = 0 THEN 0 ELSE [Calc_C15] / [Calc_B15] END" />
+      </column>
+      <column caption="Calculates the sum of Sales for the SubCategory matching the" datatype="real" name="[Calc 158]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [Parameter.G15] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Sales for orders placed in July 2024." datatype="real" name="[Calc 159]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-07-01# AND [OrderDate] &lt; #2024-08-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total Profit for orders placed in July 2024." datatype="real" name="[Calc 160]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-07-01# AND [OrderDate] &lt; #2024-08-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C16 to the value i" datatype="real" name="[Calc 161]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B16] = 0 THEN 0 ELSE [C16] / [B16] END" />
+      </column>
+      <column caption="Calculates the sum of Sales where the SubCategory matches th" datatype="real" name="[Calc 162]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G16] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in August 2024." datatype="real" name="[Calc 163]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-08-01# AND [OrderDate] &lt; #2024-09-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in August 2024" datatype="real" name="[Calc 164]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-08-01# AND [OrderDate] &lt; #2024-09-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C17 to the value i" datatype="real" name="[Calc 165]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B17] = 0 THEN 0 ELSE [C17] / [B17] END" />
+      </column>
+      <column caption="Calculates the sum of Sales where the SubCategory matches th" datatype="real" name="[Calc 166]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G17] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in September 20" datatype="real" name="[Calc 167]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-09-01# AND [OrderDate] &lt; #2024-10-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in September 2" datatype="real" name="[Calc 168]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-09-01# AND [OrderDate] &lt; #2024-10-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C18 to the value i" datatype="real" name="[Calc 169]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B18] = 0 THEN 0 ELSE [C18] / [B18] END" />
+      </column>
+      <column caption="Calculates the sum of Sales where the SubCategory matches th" datatype="real" name="[Calc 170]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G18] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in October 2024" datatype="real" name="[Calc 171]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-10-01# AND [OrderDate] &lt; #2024-11-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in October 202" datatype="real" name="[Calc 172]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-10-01# AND [OrderDate] &lt; #2024-11-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C19 to the value i" datatype="real" name="[Calc 173]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B19] = 0 THEN 0 ELSE [C19] / [B19] END" />
+      </column>
+      <column caption="Calculates the sum of Sales where the SubCategory matches th" datatype="real" name="[Calc 174]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [SubCategory] = [G19] THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in November 202" datatype="real" name="[Calc 175]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-11-01# AND [OrderDate] &lt; #2024-12-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in November 20" datatype="real" name="[Calc 176]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-11-01# AND [OrderDate] &lt; #2024-12-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C20 to the value i" datatype="real" name="[Calc 177]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B20] = 0 THEN 0 ELSE [C20] / [B20] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in December 202" datatype="real" name="[Calc 178]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-12-01# AND [OrderDate] &lt; #2025-01-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in December 20" datatype="real" name="[Calc 179]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2024-12-01# AND [OrderDate] &lt; #2025-01-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C21 to the value i" datatype="real" name="[Calc 180]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B21] = 0 THEN 0 ELSE [C21] / [B21] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in January 2025" datatype="real" name="[Calc 181]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-01-01# AND [OrderDate] &lt; #2025-02-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in January 202" datatype="real" name="[Calc 182]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-01-01# AND [OrderDate] &lt; #2025-02-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C22 to the value i" datatype="real" name="[Calc 183]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B22] = 0 THEN 0 ELSE [C22] / [B22] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in February 202" datatype="real" name="[Calc 184]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-02-01# AND [OrderDate] &lt; #2025-03-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in February 20" datatype="real" name="[Calc 185]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-02-01# AND [OrderDate] &lt; #2025-03-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C23 to the value i" datatype="real" name="[Calc 186]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B23] = 0 THEN 0 ELSE [C23] / [B23] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in March 2025." datatype="real" name="[Calc 187]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-03-01# AND [OrderDate] &lt; #2025-04-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in March 2025." datatype="real" name="[Calc 188]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-03-01# AND [OrderDate] &lt; #2025-04-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C24 to the value i" datatype="real" name="[Calc 189]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B24] = 0 THEN 0 ELSE [C24] / [B24] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in April 2025." datatype="real" name="[Calc 190]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-04-01# AND [OrderDate] &lt; #2025-05-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in April 2025." datatype="real" name="[Calc 191]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-04-01# AND [OrderDate] &lt; #2025-05-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C25 to the value i" datatype="real" name="[Calc 192]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B25] = 0 THEN 0 ELSE [C25] / [B25] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in May 2025." datatype="real" name="[Calc 193]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-05-01# AND [OrderDate] &lt; #2025-06-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in May 2025." datatype="real" name="[Calc 194]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-05-01# AND [OrderDate] &lt; #2025-06-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C26 to the value i" datatype="real" name="[Calc 195]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B26] = 0 THEN 0 ELSE [C26] / [B26] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in June 2025." datatype="real" name="[Calc 196]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-06-01# AND [OrderDate] &lt; #2025-07-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in June 2025." datatype="real" name="[Calc 197]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-06-01# AND [OrderDate] &lt; #2025-07-01# THEN [Profit] END)" />
+      </column>
+      <column caption="Calculates the ratio of the value in cell C27 to the value i" datatype="real" name="[Calc 198]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [B27] = 0 THEN 0 ELSE [C27] / [B27] END" />
+      </column>
+      <column caption="Calculates the total sales for orders placed in July 2025." datatype="real" name="[Calc 199]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-07-01# AND [OrderDate] &lt; #2025-08-01# THEN [Sales] END)" />
+      </column>
+      <column caption="Calculates the total profit for orders placed in July 2025." datatype="real" name="[Calc 200]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-07-01# AND [OrderDate] &lt; #2025-08-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C28 and B" datatype="real" name="[Calc 201]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B28] = 0 THEN 0 ELSE [Calc_C28] / [Calc_B28] END" />
+      </column>
+      <column caption="This calculates the total sales for orders placed in August " datatype="real" name="[Calc 202]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-08-01# AND [OrderDate] &lt; #2025-09-01# THEN [Sales] END)" />
+      </column>
+      <column caption="This calculates the total profit for orders placed in August" datatype="real" name="[Calc 203]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-08-01# AND [OrderDate] &lt; #2025-09-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C29 and B" datatype="real" name="[Calc 204]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B29] = 0 THEN 0 ELSE [Calc_C29] / [Calc_B29] END" />
+      </column>
+      <column caption="This calculates the total sales for orders placed in Septemb" datatype="real" name="[Calc 205]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-09-01# AND [OrderDate] &lt; #2025-10-01# THEN [Sales] END)" />
+      </column>
+      <column caption="This calculates the total profit for orders placed in Septem" datatype="real" name="[Calc 206]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-09-01# AND [OrderDate] &lt; #2025-10-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C30 and B" datatype="real" name="[Calc 207]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B30] = 0 THEN 0 ELSE [Calc_C30] / [Calc_B30] END" />
+      </column>
+      <column caption="This calculates the total sales for orders placed in October" datatype="real" name="[Calc 208]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-10-01# AND [OrderDate] &lt; #2025-11-01# THEN [Sales] END)" />
+      </column>
+      <column caption="This calculates the total profit for orders placed in Octobe" datatype="real" name="[Calc 209]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-10-01# AND [OrderDate] &lt; #2025-11-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C31 and B" datatype="real" name="[Calc 210]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B31] = 0 THEN 0 ELSE [Calc_C31] / [Calc_B31] END" />
+      </column>
+      <column caption="This calculates the total sales for orders placed in Novembe" datatype="real" name="[Calc 211]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-11-01# AND [OrderDate] &lt; #2025-12-01# THEN [Sales] END)" />
+      </column>
+      <column caption="This calculates the total profit for orders placed in Novemb" datatype="real" name="[Calc 212]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-11-01# AND [OrderDate] &lt; #2025-12-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C32 and B" datatype="real" name="[Calc 213]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B32] = 0 THEN 0 ELSE [Calc_C32] / [Calc_B32] END" />
+      </column>
+      <column caption="This calculates the total sales for orders placed in Decembe" datatype="real" name="[Calc 214]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-12-01# AND [OrderDate] &lt; #2026-01-01# THEN [Sales] END)" />
+      </column>
+      <column caption="This calculates the total profit for orders placed in Decemb" datatype="real" name="[Calc 215]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [OrderDate] &gt;= #2025-12-01# AND [OrderDate] &lt; #2026-01-01# THEN [Profit] END)" />
+      </column>
+      <column caption="This calculates the ratio of the values from cells C33 and B" datatype="real" name="[Calc 216]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calc_B33] = 0 THEN 0 ELSE [Calc_C33] / [Calc_B33] END" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 217]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A10]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 218]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B10]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 219]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A11]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 220]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B11]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 221]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A12]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 222]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B12]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 223]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A13]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 224]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B13]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 225]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A14]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 226]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B14]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 227]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A15]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 228]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B15]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 229]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A16]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 230]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B16]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 231]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A17]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 232]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B17]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 233]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A18]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 234]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B18]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 235]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A19]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 236]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B19]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 237]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A20]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 238]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B20]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 239]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_A21]" />
+      </column>
+      <column caption="This formula references the result of the calculation from c" datatype="real" name="[Calc 240]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calc_B21]" />
+      </column>
+      <column caption="References a value from cell A22 on the 'Calc' sheet, which " datatype="real" name="[Calc 241]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A22]" />
+      </column>
+      <column caption="References a value from cell B22 on the 'Calc' sheet, which " datatype="real" name="[Calc 242]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B22]" />
+      </column>
+      <column caption="References a value from cell A23 on the 'Calc' sheet, which " datatype="real" name="[Calc 243]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A23]" />
+      </column>
+      <column caption="References a value from cell B23 on the 'Calc' sheet, which " datatype="real" name="[Calc 244]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B23]" />
+      </column>
+      <column caption="References a value from cell A24 on the 'Calc' sheet, which " datatype="real" name="[Calc 245]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A24]" />
+      </column>
+      <column caption="References a value from cell B24 on the 'Calc' sheet, which " datatype="real" name="[Calc 246]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B24]" />
+      </column>
+      <column caption="References a value from cell A25 on the 'Calc' sheet, which " datatype="real" name="[Calc 247]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A25]" />
+      </column>
+      <column caption="References a value from cell B25 on the 'Calc' sheet, which " datatype="real" name="[Calc 248]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B25]" />
+      </column>
+      <column caption="References a value from cell A26 on the 'Calc' sheet, which " datatype="real" name="[Calc 249]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A26]" />
+      </column>
+      <column caption="References a value from cell B26 on the 'Calc' sheet, which " datatype="real" name="[Calc 250]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B26]" />
+      </column>
+      <column caption="References a value from cell A27 on the 'Calc' sheet, which " datatype="real" name="[Calc 251]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A27]" />
+      </column>
+      <column caption="References a value from cell B27 on the 'Calc' sheet, which " datatype="real" name="[Calc 252]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B27]" />
+      </column>
+      <column caption="References a value from cell A28 on the 'Calc' sheet, which " datatype="real" name="[Calc 253]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A28]" />
+      </column>
+      <column caption="References a value from cell B28 on the 'Calc' sheet, which " datatype="real" name="[Calc 254]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B28]" />
+      </column>
+      <column caption="References a value from cell A29 on the 'Calc' sheet, which " datatype="real" name="[Calc 255]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A29]" />
+      </column>
+      <column caption="References a value from cell B29 on the 'Calc' sheet, which " datatype="real" name="[Calc 256]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B29]" />
+      </column>
+      <column caption="References a value from cell A30 on the 'Calc' sheet, which " datatype="real" name="[Calc 257]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A30]" />
+      </column>
+      <column caption="References a value from cell B30 on the 'Calc' sheet, which " datatype="real" name="[Calc 258]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B30]" />
+      </column>
+      <column caption="References a value from cell A31 on the 'Calc' sheet, which " datatype="real" name="[Calc 259]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A31]" />
+      </column>
+      <column caption="References a value from cell B31 on the 'Calc' sheet, which " datatype="real" name="[Calc 260]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B31]" />
+      </column>
+      <column caption="References a value from cell A32 on the 'Calc' sheet, which " datatype="real" name="[Calc 261]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A32]" />
+      </column>
+      <column caption="References a value from cell B32 on the 'Calc' sheet, which " datatype="real" name="[Calc 262]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B32]" />
+      </column>
+      <column caption="References a value from cell A33 on the 'Calc' sheet, which " datatype="real" name="[Calc 263]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_A33]" />
+      </column>
+      <column caption="References a value from cell B33 on the 'Calc' sheet, which " datatype="real" name="[Calc 264]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_Calc_B33]" />
+      </column>
+      <column caption="References the value from cell B27, which in Tableau corresp" datatype="real" name="[Calc 265]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Value_from_B27]" />
+      </column>
+      <column caption="TOTAL SALES" datatype="string" name="[TOTAL SALES (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;TOTAL SALES&quot;" />
+      </column>
+      <column caption="TOTAL PROFIT" datatype="string" name="[TOTAL PROFIT (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;TOTAL PROFIT&quot;" />
+      </column>
+      <column caption="PROFIT MARGIN" datatype="string" name="[PROFIT MARGIN (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;PROFIT MARGIN&quot;" />
+      </column>
+      <column caption="ORDERS" datatype="string" name="[ORDERS (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;ORDERS&quot;" />
+      </column>
+      <column caption="UNITS SOLD" datatype="string" name="[UNITS SOLD (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;UNITS SOLD&quot;" />
+      </column>
+      <column caption="Bookcases" datatype="string" name="[Bookcases (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Bookcases&quot;" />
+      </column>
+      <column caption="Total Profit" datatype="string" name="[Total Profit (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Total Profit&quot;" />
+      </column>
+      <column caption="Total Sales" datatype="string" name="[Total Sales (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Total Sales&quot;" />
+      </column>
+      <column caption="Chairs" datatype="string" name="[Chairs (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Chairs&quot;" />
+      </column>
+      <column caption="Furnishings" datatype="string" name="[Furnishings (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Furnishings&quot;" />
+      </column>
+      <column caption="Tables" datatype="string" name="[Tables (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Tables&quot;" />
+      </column>
+      <column caption="Art" datatype="string" name="[Art (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Art&quot;" />
+      </column>
+      <column caption="Binders" datatype="string" name="[Binders (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Binders&quot;" />
+      </column>
+      <column caption="Labels" datatype="string" name="[Labels (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Labels&quot;" />
+      </column>
+      <column caption="Paper" datatype="string" name="[Paper (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Paper&quot;" />
+      </column>
+      <column caption="Storage" datatype="string" name="[Storage (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Storage&quot;" />
+      </column>
+      <column caption="Accessories" datatype="string" name="[Accessories (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Accessories&quot;" />
+      </column>
+      <column caption="Copiers" datatype="string" name="[Copiers (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Copiers&quot;" />
+      </column>
+      <column caption="Machines" datatype="string" name="[Machines (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Machines&quot;" />
+      </column>
+      <column caption="Phones" datatype="string" name="[Phones (Label)]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="&quot;Phones&quot;" />
+      </column>
+    </datasource>
+    <datasource hasconnection="false" inline="true" name="Parameters" version="9.1">
+      <column caption="Forecast Period" datatype="string" name="[Parameter 1]" param-domain-type="list" role="measure" type="nominal" value="&quot;Forecast Period&quot;">
+        <calculation class="tableau" formula="&quot;Forecast Period&quot;" />
+        <members>
+          <member value="&quot;Forecast Period&quot;" />
+        </members>
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="TOTAL SALES">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="TOTAL SALES" datatype="real" name="[TOTAL SALES]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="1609140.0299999984" />
+            </column>
+            <column caption="TOTAL SALES" datatype="string" name="[TOTAL SALES (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;TOTAL SALES&quot;" />
+            </column>
+            <column-instance column="[TOTAL SALES]" derivation="Avg" name="[avg:TOTAL SALES:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[TOTAL SALES (Label)]" derivation="None" name="[none:TOTAL SALES (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#2e75b6" />
+          </style-rule>
+          <style-rule element="pane">
+            <format attr="background-color" value="#2e75b6" />
+          </style-rule>
+          <style-rule element="mark">
+            <format attr="mark-color" value="#ffffff" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="color" value="#ffffff" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:TOTAL SALES:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:TOTAL SALES (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="TOTAL PROFIT">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="TOTAL PROFIT" datatype="real" name="[TOTAL PROFIT]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="128751.4600000001" />
+            </column>
+            <column caption="TOTAL PROFIT" datatype="string" name="[TOTAL PROFIT (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;TOTAL PROFIT&quot;" />
+            </column>
+            <column-instance column="[TOTAL PROFIT]" derivation="Avg" name="[avg:TOTAL PROFIT:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[TOTAL PROFIT (Label)]" derivation="None" name="[none:TOTAL PROFIT (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#70ad47" />
+          </style-rule>
+          <style-rule element="pane">
+            <format attr="background-color" value="#70ad47" />
+          </style-rule>
+          <style-rule element="mark">
+            <format attr="mark-color" value="#ffffff" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="color" value="#ffffff" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:TOTAL PROFIT:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:TOTAL PROFIT (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="PROFIT MARGIN">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="PROFIT MARGIN" datatype="real" name="[PROFIT MARGIN]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="0.08001258908461821" />
+            </column>
+            <column caption="PROFIT MARGIN" datatype="string" name="[PROFIT MARGIN (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;PROFIT MARGIN&quot;" />
+            </column>
+            <column-instance column="[PROFIT MARGIN]" derivation="Avg" name="[avg:PROFIT MARGIN:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[PROFIT MARGIN (Label)]" derivation="None" name="[none:PROFIT MARGIN (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#ed7d31" />
+          </style-rule>
+          <style-rule element="pane">
+            <format attr="background-color" value="#ed7d31" />
+          </style-rule>
+          <style-rule element="mark">
+            <format attr="mark-color" value="#ffffff" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="color" value="#ffffff" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:PROFIT MARGIN:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:PROFIT MARGIN (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="ORDERS">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="ORDERS" datatype="real" name="[ORDERS]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="900" />
+            </column>
+            <column caption="ORDERS" datatype="string" name="[ORDERS (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;ORDERS&quot;" />
+            </column>
+            <column-instance column="[ORDERS]" derivation="Avg" name="[avg:ORDERS:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[ORDERS (Label)]" derivation="None" name="[none:ORDERS (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#009688" />
+          </style-rule>
+          <style-rule element="pane">
+            <format attr="background-color" value="#009688" />
+          </style-rule>
+          <style-rule element="mark">
+            <format attr="mark-color" value="#ffffff" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="color" value="#ffffff" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:ORDERS:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:ORDERS (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="UNITS SOLD">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="UNITS SOLD" datatype="real" name="[UNITS SOLD]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="4452" />
+            </column>
+            <column caption="UNITS SOLD" datatype="string" name="[UNITS SOLD (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;UNITS SOLD&quot;" />
+            </column>
+            <column-instance column="[UNITS SOLD]" derivation="Avg" name="[avg:UNITS SOLD:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[UNITS SOLD (Label)]" derivation="None" name="[none:UNITS SOLD (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#1f3b5c" />
+          </style-rule>
+          <style-rule element="pane">
+            <format attr="background-color" value="#1f3b5c" />
+          </style-rule>
+          <style-rule element="mark">
+            <format attr="mark-color" value="#ffffff" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="color" value="#ffffff" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:UNITS SOLD:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:UNITS SOLD (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Bookcases">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Bookcases" datatype="real" name="[Bookcases]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="42375.299999999996" />
+            </column>
+            <column caption="Bookcases" datatype="string" name="[Bookcases (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Bookcases&quot;" />
+            </column>
+            <column-instance column="[Bookcases]" derivation="Avg" name="[avg:Bookcases:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Bookcases (Label)]" derivation="None" name="[none:Bookcases (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Bookcases:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Bookcases (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Total Profit">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Total Profit" datatype="real" name="[Total Profit]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="2154.11" />
+            </column>
+            <column caption="Total Profit" datatype="string" name="[Total Profit (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Total Profit&quot;" />
+            </column>
+            <column-instance column="[Total Profit]" derivation="Avg" name="[avg:Total Profit:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Total Profit (Label)]" derivation="None" name="[none:Total Profit (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Total Profit:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Total Profit (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Total Sales">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Total Sales" datatype="real" name="[Total Sales]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="54749.38" />
+            </column>
+            <column caption="Total Sales" datatype="string" name="[Total Sales (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Total Sales&quot;" />
+            </column>
+            <column-instance column="[Total Sales]" derivation="Avg" name="[avg:Total Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Total Sales (Label)]" derivation="None" name="[none:Total Sales (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Total Sales:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Total Sales (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Chairs">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Chairs" datatype="real" name="[Chairs]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="51011.79" />
+            </column>
+            <column caption="Chairs" datatype="string" name="[Chairs (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Chairs&quot;" />
+            </column>
+            <column-instance column="[Chairs]" derivation="Avg" name="[avg:Chairs:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Chairs (Label)]" derivation="None" name="[none:Chairs (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Chairs:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Chairs (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Furnishings">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Furnishings" datatype="real" name="[Furnishings]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="68491.12999999999" />
+            </column>
+            <column caption="Furnishings" datatype="string" name="[Furnishings (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Furnishings&quot;" />
+            </column>
+            <column-instance column="[Furnishings]" derivation="Avg" name="[avg:Furnishings:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Furnishings (Label)]" derivation="None" name="[none:Furnishings (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Furnishings:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Furnishings (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Tables">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Tables" datatype="real" name="[Tables]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="46896.840000000004" />
+            </column>
+            <column caption="Tables" datatype="string" name="[Tables (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Tables&quot;" />
+            </column>
+            <column-instance column="[Tables]" derivation="Avg" name="[avg:Tables:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Tables (Label)]" derivation="None" name="[none:Tables (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Tables:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Tables (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Art">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Art" datatype="real" name="[Art]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="5175.84" />
+            </column>
+            <column caption="Art" datatype="string" name="[Art (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Art&quot;" />
+            </column>
+            <column-instance column="[Art]" derivation="Avg" name="[avg:Art:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Art (Label)]" derivation="None" name="[none:Art (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Art:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Art (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Binders">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Binders" datatype="real" name="[Binders]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="5128.24" />
+            </column>
+            <column caption="Binders" datatype="string" name="[Binders (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Binders&quot;" />
+            </column>
+            <column-instance column="[Binders]" derivation="Avg" name="[avg:Binders:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Binders (Label)]" derivation="None" name="[none:Binders (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Binders:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Binders (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Labels">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Labels" datatype="real" name="[Labels]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="5286.119999999999" />
+            </column>
+            <column caption="Labels" datatype="string" name="[Labels (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Labels&quot;" />
+            </column>
+            <column-instance column="[Labels]" derivation="Avg" name="[avg:Labels:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Labels (Label)]" derivation="None" name="[none:Labels (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Labels:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Labels (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Paper">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Paper" datatype="real" name="[Paper]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="6415.379999999999" />
+            </column>
+            <column caption="Paper" datatype="string" name="[Paper (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Paper&quot;" />
+            </column>
+            <column-instance column="[Paper]" derivation="Avg" name="[avg:Paper:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Paper (Label)]" derivation="None" name="[none:Paper (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Paper:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Paper (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Storage">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Storage" datatype="real" name="[Storage]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="7998.87" />
+            </column>
+            <column caption="Storage" datatype="string" name="[Storage (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Storage&quot;" />
+            </column>
+            <column-instance column="[Storage]" derivation="Avg" name="[avg:Storage:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Storage (Label)]" derivation="None" name="[none:Storage (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Storage:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Storage (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Accessories">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Accessories" datatype="real" name="[Accessories]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="69580.59999999999" />
+            </column>
+            <column caption="Accessories" datatype="string" name="[Accessories (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Accessories&quot;" />
+            </column>
+            <column-instance column="[Accessories]" derivation="Avg" name="[avg:Accessories:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Accessories (Label)]" derivation="None" name="[none:Accessories (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Accessories:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Accessories (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Copiers">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Copiers" datatype="real" name="[Copiers]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="64763.06999999999" />
+            </column>
+            <column caption="Copiers" datatype="string" name="[Copiers (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Copiers&quot;" />
+            </column>
+            <column-instance column="[Copiers]" derivation="Avg" name="[avg:Copiers:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Copiers (Label)]" derivation="None" name="[none:Copiers (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Copiers:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Copiers (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Machines">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Machines" datatype="real" name="[Machines]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="106831.31999999999" />
+            </column>
+            <column caption="Machines" datatype="string" name="[Machines (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Machines&quot;" />
+            </column>
+            <column-instance column="[Machines]" derivation="Avg" name="[avg:Machines:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Machines (Label)]" derivation="None" name="[none:Machines (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Machines:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Machines (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Phones">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Calculations" name="federated.1" />
+          </datasources>
+          <datasource-dependencies datasource="federated.1">
+            <column caption="Phones" datatype="real" name="[Phones]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="32623.1" />
+            </column>
+            <column caption="Phones" datatype="string" name="[Phones (Label)]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="&quot;Phones&quot;" />
+            </column>
+            <column-instance column="[Phones]" derivation="Avg" name="[avg:Phones:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Phones (Label)]" derivation="None" name="[none:Phones (Label):nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.1].[avg:Phones:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1].[none:Phones (Label):nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Sales by Region (Stacked by Category)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Sales by Region (Stacked by Category)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Sales by Region (Stacked by Category)&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.0].[none:Series:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0].[sum:Value:qk]</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly Sales/Profit vs Margin % (Combo)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Monthly Sales/Profit vs Margin % (Combo)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Monthly Sales/Profit vs Margin % (Combo) (bar)" datatype="real" name="[Monthly Sales/Profit vs Margin % (Combo) (bar)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Sales&quot; OR [Series] = &quot;Profit&quot; THEN [Value] END" />
+            </column>
+            <column caption="Monthly Sales/Profit vs Margin % (Combo) (line)" datatype="real" name="[Monthly Sales/Profit vs Margin % (Combo) (line)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Margin %&quot; THEN [Value] END" />
+            </column>
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Monthly Sales/Profit vs Margin % (Combo) (bar)]" derivation="Sum" name="[sum:Monthly Sales/Profit vs Margin % (Combo) (bar):qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Monthly Sales/Profit vs Margin % (Combo) (line)]" derivation="Sum" name="[sum:Monthly Sales/Profit vs Margin % (Combo) (line):qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Monthly Sales/Profit vs Margin % (Combo)&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Monthly Sales/Profit vs Margin % (Combo) (bar):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Monthly Sales/Profit vs Margin % (Combo) (line):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>([federated.0].[sum:Monthly Sales/Profit vs Margin % (Combo) (bar):qk] + [federated.0].[sum:Monthly Sales/Profit vs Margin % (Combo) (line):qk])</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly Sales Trend + Linear Forecast">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Monthly Sales Trend + Linear Forecast</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Monthly Sales Trend + Linear Forecast&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.0].[none:Series:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0].[sum:Value:qk]</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Sales Mix by Segment">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Sales Mix by Segment</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Sales Mix by Segment&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <format attr="size" value="2.0" />
+            <format attr="mark-labels-show" value="true" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Pie" />
+            <encodings>
+              <color column="[federated.0].[none:Period:nk]" />
+              <wedge-size column="[federated.0].[sum:Value:qk]" />
+              <text column="[federated.0].[none:Period:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Top Sub-Categories by Sales">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Top Sub-Categories by Sales</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Top Sub-Categories by Sales&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.0].[none:Series:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0].[sum:Value:qk]</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Sales Forecast (ETS, next 6 months)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Sales Forecast (ETS, next 6 months)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Sales Forecast (ETS, next 6 months) (bar)" datatype="real" name="[Sales Forecast (ETS, next 6 months) (bar)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Actual Sales&quot; THEN [Value] END" />
+            </column>
+            <column caption="Sales Forecast (ETS, next 6 months) (line)" datatype="real" name="[Sales Forecast (ETS, next 6 months) (line)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Forecast&quot; THEN [Value] END" />
+            </column>
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Sales Forecast (ETS, next 6 months) (bar)]" derivation="Sum" name="[sum:Sales Forecast (ETS, next 6 months) (bar):qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Sales Forecast (ETS, next 6 months) (line)]" derivation="Sum" name="[sum:Sales Forecast (ETS, next 6 months) (line):qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Sales Forecast (ETS, next 6 months)&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Sales Forecast (ETS, next 6 months) (bar):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Sales Forecast (ETS, next 6 months) (line):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>([federated.0].[sum:Sales Forecast (ETS, next 6 months) (bar):qk] + [federated.0].[sum:Sales Forecast (ETS, next 6 months) (line):qk])</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Monthly Sales with 6-Month ETS Forecast">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Monthly Sales with 6-Month ETS Forecast</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Monthly Sales with 6-Month ETS Forecast (bar)" datatype="real" name="[Monthly Sales with 6-Month ETS Forecast (bar)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Actual Sales&quot; THEN [Value] END" />
+            </column>
+            <column caption="Monthly Sales with 6-Month ETS Forecast (line)" datatype="real" name="[Monthly Sales with 6-Month ETS Forecast (line)]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Series] = &quot;Forecast&quot; OR [Series] = &quot;Lower 95%&quot; OR [Series] = &quot;Upper 95%&quot; THEN [Value] END" />
+            </column>
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Monthly Sales with 6-Month ETS Forecast (bar)]" derivation="Sum" name="[sum:Monthly Sales with 6-Month ETS Forecast (bar):qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Monthly Sales with 6-Month ETS Forecast (line)]" derivation="Sum" name="[sum:Monthly Sales with 6-Month ETS Forecast (line):qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Monthly Sales with 6-Month ETS Forecast&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Monthly Sales with 6-Month ETS Forecast (bar):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+          </pane>
+          <pane selection-relaxation-option="selection-relaxation-allow" y-axis-name="[federated.0].[sum:Monthly Sales with 6-Month ETS Forecast (line):qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>([federated.0].[sum:Monthly Sales with 6-Month ETS Forecast (bar):qk] + [federated.0].[sum:Monthly Sales with 6-Month ETS Forecast (line):qk])</rows>
+        <cols>[federated.0].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Sales &amp; Profit by Region (PivotChart)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Sales &amp; Profit by Region (PivotChart)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Charts" name="federated.0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.0">
+            <column caption="Chart" datatype="string" name="[Chart]" role="dimension" type="nominal" />
+            <column caption="Period" datatype="string" name="[Period]" role="dimension" type="nominal" />
+            <column caption="Series" datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column caption="Value" datatype="real" name="[Value]" role="measure" type="quantitative" />
+            <column-instance column="[Chart]" derivation="None" name="[none:Chart:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.0].[none:Chart:nk]">
+            <groupfilter function="member" level="[none:Chart:nk]" member="&quot;Sales &amp; Profit by Region (PivotChart)&quot;" user:ui-domain="database" user:ui-marker="enumerate" user:ui-enumeration="inclusive" />
+          </filter>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.0].[none:Series:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0].[sum:Value:qk]</rows>
+        <cols>[federated.0].[none:Period:nk] / [federated.0].[none:Series:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Executive Sales Performance Dashboard">
+      <style>
+        <style-rule element="dash-container">
+          <format attr="background-color" id="dash-zone_2" value="#2e75b6" />
+          <format attr="background-color" id="dash-zone_3" value="#70ad47" />
+          <format attr="background-color" id="dash-zone_4" value="#ed7d31" />
+          <format attr="background-color" id="dash-zone_5" value="#009688" />
+          <format attr="background-color" id="dash-zone_6" value="#1f3b5c" />
+        </style-rule>
+      </style>
+      <size maxheight="1200" maxwidth="1200" minheight="1200" minwidth="1200" />
+      <zones>
+        <zone id="1" h="100000" w="100000" x="0" y="0" type="layout-basic">
+          <zone id="2" h="8000" w="25000" x="0" y="0" name="TOTAL SALES" />
+          <zone id="3" h="8000" w="25000" x="25000" y="0" name="TOTAL PROFIT" />
+          <zone id="4" h="8000" w="25000" x="50000" y="0" name="PROFIT MARGIN" />
+          <zone id="5" h="8000" w="25000" x="75000" y="0" name="ORDERS" />
+          <zone id="6" h="8000" w="25000" x="0" y="8000" name="UNITS SOLD" />
+          <zone id="7" h="8000" w="25000" x="25000" y="8000" name="Bookcases" />
+          <zone id="8" h="8000" w="25000" x="50000" y="8000" name="Total Profit" />
+          <zone id="9" h="8000" w="25000" x="75000" y="8000" name="Total Sales" />
+          <zone id="10" h="8000" w="25000" x="0" y="16000" name="Chairs" />
+          <zone id="11" h="8000" w="25000" x="25000" y="16000" name="Furnishings" />
+          <zone id="12" h="8000" w="25000" x="50000" y="16000" name="Tables" />
+          <zone id="13" h="8000" w="25000" x="75000" y="16000" name="Art" />
+          <zone id="14" h="8000" w="25000" x="0" y="24000" name="Binders" />
+          <zone id="15" h="8000" w="25000" x="25000" y="24000" name="Labels" />
+          <zone id="16" h="8000" w="25000" x="50000" y="24000" name="Paper" />
+          <zone id="17" h="8000" w="25000" x="75000" y="24000" name="Storage" />
+          <zone id="18" h="8000" w="25000" x="0" y="32000" name="Accessories" />
+          <zone id="19" h="8000" w="25000" x="25000" y="32000" name="Copiers" />
+          <zone id="20" h="8000" w="25000" x="50000" y="32000" name="Machines" />
+          <zone id="21" h="8000" w="25000" x="75000" y="32000" name="Phones" />
+          <zone id="22" h="20000" w="33333" x="0" y="40000" name="Sales by Region (Stacked by Category)" />
+          <zone id="23" h="20000" w="33333" x="33333" y="40000" name="Monthly Sales/Profit vs Margin % (Combo)" />
+          <zone id="24" h="20000" w="33333" x="66666" y="40000" name="Monthly Sales Trend + Linear Forecast" />
+          <zone id="25" h="20000" w="33333" x="0" y="60000" name="Sales Mix by Segment" />
+          <zone id="26" h="20000" w="33333" x="33333" y="60000" name="Top Sub-Categories by Sales" />
+          <zone id="27" h="20000" w="33333" x="66666" y="60000" name="Sales Forecast (ETS, next 6 months)" />
+          <zone id="28" h="20000" w="33333" x="0" y="80000" name="Monthly Sales with 6-Month ETS Forecast" />
+          <zone id="29" h="20000" w="33333" x="33333" y="80000" name="Sales &amp; Profit by Region (PivotChart)" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>

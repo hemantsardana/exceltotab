@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/staticwebapp.config.json",
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/demo/*", "/assets/*", "/*.{svg,png,ico,json,xlsx,twb,twbx,hyper,js,css}"]
+  },
+  "mimeTypes": {
+    ".twb": "application/octet-stream",
+    ".twbx": "application/octet-stream",
+    ".hyper": "application/octet-stream",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".json": "application/json"
+  },
+  "responseOverrides": {
+    "404": { "rewrite": "/index.html", "statusCode": 200 }
+  }
+}

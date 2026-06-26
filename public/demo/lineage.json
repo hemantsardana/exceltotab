@@ -1,0 +1,3078 @@
+{
+  "workbook_id": 1,
+  "has_formulas": true,
+  "summary": {
+    "measures": 4,
+    "calculated_fields": 56,
+    "supported": 22,
+    "unsupported": 38,
+    "not_translated": 0,
+    "base_columns": 9,
+    "max_depth": 0,
+    "functions": [
+      {
+        "excel_fn": "SUMIFS",
+        "tableau_fn": "SUM(IF…)",
+        "count": 47
+      },
+      {
+        "excel_fn": "DATE",
+        "tableau_fn": "DATE",
+        "count": 18
+      },
+      {
+        "excel_fn": "IF",
+        "tableau_fn": "IF…THEN",
+        "count": 8
+      },
+      {
+        "excel_fn": "SUM",
+        "tableau_fn": "SUM",
+        "count": 4
+      },
+      {
+        "excel_fn": "COUNTA",
+        "tableau_fn": "COUNTD",
+        "count": 1
+      }
+    ]
+  },
+  "fields": [
+    {
+      "id": "Dashboard!B7",
+      "sheet": "Dashboard",
+      "cell": "B7",
+      "name": "TOTAL SALES",
+      "kind": "measure",
+      "excel_formula": "=SUM(Data!I:I)",
+      "functions": [
+        "SUM"
+      ],
+      "tableau_calculation": "SUM([Sales])",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "TOTAL SALES",
+          "Sales"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM([Sales])"
+    },
+    {
+      "id": "Dashboard!D7",
+      "sheet": "Dashboard",
+      "cell": "D7",
+      "name": "TOTAL PROFIT",
+      "kind": "measure",
+      "excel_formula": "=SUM(Data!L:L)",
+      "functions": [
+        "SUM"
+      ],
+      "tableau_calculation": "SUM([Profit])",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "TOTAL PROFIT",
+          "Profit"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM([Profit])"
+    },
+    {
+      "id": "Dashboard!F7",
+      "sheet": "Dashboard",
+      "cell": "F7",
+      "name": "PROFIT MARGIN",
+      "kind": "measure",
+      "excel_formula": "=SUM(Data!L:L)/SUM(Data!I:I)",
+      "functions": [
+        "SUM"
+      ],
+      "tableau_calculation": "SUM([Profit]) / SUM([Sales])",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "PROFIT MARGIN",
+          "Profit"
+        ],
+        [
+          "PROFIT MARGIN",
+          "Sales"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM([Profit]) / SUM([Sales])"
+    },
+    {
+      "id": "Dashboard!H7",
+      "sheet": "Dashboard",
+      "cell": "H7",
+      "name": "ORDERS",
+      "kind": "calculated_field",
+      "excel_formula": "=COUNTA(Data!A:A)-1",
+      "functions": [
+        "COUNTA"
+      ],
+      "tableau_calculation": "COUNTD([OrderID])",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:OrderID",
+          "label": "OrderID",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:OrderID",
+          "label": "OrderID",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "ORDERS",
+          "OrderID"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Dashboard!J7",
+      "sheet": "Dashboard",
+      "cell": "J7",
+      "name": "UNITS SOLD",
+      "kind": "measure",
+      "excel_formula": "=SUM(Data!J:J)",
+      "functions": [
+        "SUM"
+      ],
+      "tableau_calculation": "SUM([Quantity])",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Quantity",
+          "label": "Quantity",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Quantity",
+          "label": "Quantity",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "UNITS SOLD",
+          "Quantity"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM([Quantity])"
+    },
+    {
+      "id": "Calc!B2",
+      "sheet": "Calc",
+      "cell": "B2",
+      "name": "SUM(IF [Region] = [Parameter.A2] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A2,Data!F:F,B$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!C2",
+      "sheet": "Calc",
+      "cell": "C2",
+      "name": "SUM(IF [Region] = [Parameter.A2] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A2,Data!F:F,C$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!D2",
+      "sheet": "Calc",
+      "cell": "D2",
+      "name": "SUM(IF [Region] = [Parameter.A2] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A2,Data!F:F,D$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A2] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H2",
+      "sheet": "Calc",
+      "cell": "H2",
+      "name": "SUM(IF [Segment] = [Parameter.G2] THEN …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!E:E,G2)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Segment] = [Parameter.G2] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Segment] = [Parameter.G2] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Segment] = [Parameter.G2] THEN [Sales] END)",
+          "Segment"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B3",
+      "sheet": "Calc",
+      "cell": "B3",
+      "name": "SUM(IF [Region] = [Parameter.A3] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A3,Data!F:F,B$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!C3",
+      "sheet": "Calc",
+      "cell": "C3",
+      "name": "SUM(IF [Region] = [Parameter.A3] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A3,Data!F:F,C$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!D3",
+      "sheet": "Calc",
+      "cell": "D3",
+      "name": "SUM(IF [Region] = [Parameter.A3] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A3,Data!F:F,D$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A3] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H3",
+      "sheet": "Calc",
+      "cell": "H3",
+      "name": "SUM(IF [Segment] = [Parameter.G3] THEN …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!E:E,G3)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Segment] = [Parameter.G3] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Segment] = [Parameter.G3] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Segment] = [Parameter.G3] THEN [Sales] END)",
+          "Segment"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B4",
+      "sheet": "Calc",
+      "cell": "B4",
+      "name": "SUM(IF [Region] = [Parameter.A4] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A4,Data!F:F,B$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!C4",
+      "sheet": "Calc",
+      "cell": "C4",
+      "name": "SUM(IF [Region] = [Parameter.A4] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A4,Data!F:F,C$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!D4",
+      "sheet": "Calc",
+      "cell": "D4",
+      "name": "SUM(IF [Region] = [Parameter.A4] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A4,Data!F:F,D$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A4] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H4",
+      "sheet": "Calc",
+      "cell": "H4",
+      "name": "SUM(IF [Segment] = [Parameter.G4] THEN …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!E:E,G4)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Segment] = [Parameter.G4] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Segment",
+          "label": "Segment",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Segment] = [Parameter.G4] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Segment] = [Parameter.G4] THEN [Sales] END)",
+          "Segment"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B5",
+      "sheet": "Calc",
+      "cell": "B5",
+      "name": "SUM(IF [Region] = [Parameter.A5] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A5,Data!F:F,B$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!C5",
+      "sheet": "Calc",
+      "cell": "C5",
+      "name": "SUM(IF [Region] = [Parameter.A5] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A5,Data!F:F,C$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!D5",
+      "sheet": "Calc",
+      "cell": "D5",
+      "name": "SUM(IF [Region] = [Parameter.A5] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A5,Data!F:F,D$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A5] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B6",
+      "sheet": "Calc",
+      "cell": "B6",
+      "name": "SUM(IF [Region] = [Parameter.A6] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A6,Data!F:F,B$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.B1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!C6",
+      "sheet": "Calc",
+      "cell": "C6",
+      "name": "SUM(IF [Region] = [Parameter.A6] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A6,Data!F:F,C$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.C1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!D6",
+      "sheet": "Calc",
+      "cell": "D6",
+      "name": "SUM(IF [Region] = [Parameter.A6] AND [C…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!C:C,$A6,Data!F:F,D$1)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Region",
+          "label": "Region",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:Category",
+          "label": "Category",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Region"
+        ],
+        [
+          "SUM(IF [Region] = [Parameter.A6] AND [Category] = [Parameter.D1] THEN [Sales] END)",
+          "Category"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H7",
+      "sheet": "Calc",
+      "cell": "H7",
+      "name": "SUM(IF [SubCategory] = [Parameter.G7] T…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G7)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G7] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G7] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G7] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H8",
+      "sheet": "Calc",
+      "cell": "H8",
+      "name": "SUM(IF [SubCategory] = [Parameter.G8] T…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G8)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G8] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G8] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G8] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H9",
+      "sheet": "Calc",
+      "cell": "H9",
+      "name": "SUM(IF [SubCategory] = [Parameter.G9] T…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G9)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G9] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G9] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G9] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B10",
+      "sheet": "Calc",
+      "cell": "B10",
+      "name": "SUM(IF [OrderDate] >= #2024-01-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,1,1),Data!B:B,\"<\"&DATE(2024,2,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C10",
+      "sheet": "Calc",
+      "cell": "C10",
+      "name": "SUM(IF [OrderDate] >= #2024-01-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,1,1),Data!B:B,\"<\"&DATE(2024,2,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-01-01# AND [OrderDate] < #2024-02-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D10",
+      "sheet": "Calc",
+      "cell": "D10",
+      "name": "IF [Calc_B10] = 0 THEN 0 ELSE [Calc_C10…",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B10=0,0,C10/B10)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [Calc_B10] = 0 THEN 0 ELSE [Calc_C10] / [Calc_B10] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H10",
+      "sheet": "Calc",
+      "cell": "H10",
+      "name": "SUM(IF [SubCategory] = [Parameter.G10] …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G10)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G10] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G10] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G10] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B11",
+      "sheet": "Calc",
+      "cell": "B11",
+      "name": "SUM(IF [OrderDate] >= #2024-02-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,2,1),Data!B:B,\"<\"&DATE(2024,3,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C11",
+      "sheet": "Calc",
+      "cell": "C11",
+      "name": "SUM(IF [OrderDate] >= #2024-02-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,2,1),Data!B:B,\"<\"&DATE(2024,3,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-02-01# AND [OrderDate] < #2024-03-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D11",
+      "sheet": "Calc",
+      "cell": "D11",
+      "name": "IF [Calc_B11] = 0 THEN 0 ELSE [Calc_C11…",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B11=0,0,C11/B11)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [Calc_B11] = 0 THEN 0 ELSE [Calc_C11] / [Calc_B11] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H11",
+      "sheet": "Calc",
+      "cell": "H11",
+      "name": "SUM(IF [SubCategory] = [Parameter.G11] …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G11)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G11] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G11] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G11] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B12",
+      "sheet": "Calc",
+      "cell": "B12",
+      "name": "SUM(IF [OrderDate] >= #2024-03-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,3,1),Data!B:B,\"<\"&DATE(2024,4,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C12",
+      "sheet": "Calc",
+      "cell": "C12",
+      "name": "SUM(IF [OrderDate] >= #2024-03-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,3,1),Data!B:B,\"<\"&DATE(2024,4,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-03-01# AND [OrderDate] < #2024-04-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D12",
+      "sheet": "Calc",
+      "cell": "D12",
+      "name": "IF [Calc_B12] = 0 THEN 0 ELSE [Calc_C12…",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B12=0,0,C12/B12)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [Calc_B12] = 0 THEN 0 ELSE [Calc_C12] / [Calc_B12] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H12",
+      "sheet": "Calc",
+      "cell": "H12",
+      "name": "SUM(IF [SubCategory] = [Parameter.G12] …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G12)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [Parameter.G12] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [Parameter.G12] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [Parameter.G12] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B13",
+      "sheet": "Calc",
+      "cell": "B13",
+      "name": "SUM(IF [OrderDate] >= #2024-04-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,4,1),Data!B:B,\"<\"&DATE(2024,5,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C13",
+      "sheet": "Calc",
+      "cell": "C13",
+      "name": "SUM(IF [OrderDate] >= #2024-04-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,4,1),Data!B:B,\"<\"&DATE(2024,5,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-04-01# AND [OrderDate] < #2024-05-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D13",
+      "sheet": "Calc",
+      "cell": "D13",
+      "name": "IF [B13] = 0 THEN 0 ELSE [C13] / [B13] …",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B13=0,0,C13/B13)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [B13] = 0 THEN 0 ELSE [C13] / [B13] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H13",
+      "sheet": "Calc",
+      "cell": "H13",
+      "name": "SUM(IF [SubCategory] = [G13] THEN [Sale…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G13)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [G13] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [G13] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [G13] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B14",
+      "sheet": "Calc",
+      "cell": "B14",
+      "name": "SUM(IF [OrderDate] >= #2024-05-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,5,1),Data!B:B,\"<\"&DATE(2024,6,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C14",
+      "sheet": "Calc",
+      "cell": "C14",
+      "name": "SUM(IF [OrderDate] >= #2024-05-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,5,1),Data!B:B,\"<\"&DATE(2024,6,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-05-01# AND [OrderDate] < #2024-06-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D14",
+      "sheet": "Calc",
+      "cell": "D14",
+      "name": "IF [B14] = 0 THEN 0 ELSE [C14] / [B14] …",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B14=0,0,C14/B14)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [B14] = 0 THEN 0 ELSE [C14] / [B14] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H14",
+      "sheet": "Calc",
+      "cell": "H14",
+      "name": "SUM(IF [SubCategory] = [G14] THEN [Sale…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G14)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [G14] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [G14] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [G14] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B15",
+      "sheet": "Calc",
+      "cell": "B15",
+      "name": "SUM(IF [OrderDate] >= #2024-06-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,6,1),Data!B:B,\"<\"&DATE(2024,7,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C15",
+      "sheet": "Calc",
+      "cell": "C15",
+      "name": "SUM(IF [OrderDate] >= #2024-06-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,6,1),Data!B:B,\"<\"&DATE(2024,7,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-06-01# AND [OrderDate] < #2024-07-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D15",
+      "sheet": "Calc",
+      "cell": "D15",
+      "name": "IF [B15] = 0 THEN 0 ELSE [C15] / [B15] …",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B15=0,0,C15/B15)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [B15] = 0 THEN 0 ELSE [C15] / [B15] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H15",
+      "sheet": "Calc",
+      "cell": "H15",
+      "name": "SUM(IF [SubCategory] = [G15] THEN [Sale…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G15)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [G15] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [G15] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [G15] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B16",
+      "sheet": "Calc",
+      "cell": "B16",
+      "name": "SUM(IF [OrderDate] >= #2024-07-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,7,1),Data!B:B,\"<\"&DATE(2024,8,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C16",
+      "sheet": "Calc",
+      "cell": "C16",
+      "name": "SUM(IF [OrderDate] >= #2024-07-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,7,1),Data!B:B,\"<\"&DATE(2024,8,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-07-01# AND [OrderDate] < #2024-08-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D16",
+      "sheet": "Calc",
+      "cell": "D16",
+      "name": "IF [B16] = 0 THEN 0 ELSE [C16] / [B16] …",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B16=0,0,C16/B16)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [B16] = 0 THEN 0 ELSE [C16] / [B16] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H16",
+      "sheet": "Calc",
+      "cell": "H16",
+      "name": "SUM(IF [SubCategory] = [G16] THEN [Sale…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G16)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [G16] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [G16] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [G16] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B17",
+      "sheet": "Calc",
+      "cell": "B17",
+      "name": "SUM(IF [OrderDate] >= #2024-08-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,8,1),Data!B:B,\"<\"&DATE(2024,9,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C17",
+      "sheet": "Calc",
+      "cell": "C17",
+      "name": "SUM(IF [OrderDate] >= #2024-08-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,8,1),Data!B:B,\"<\"&DATE(2024,9,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-08-01# AND [OrderDate] < #2024-09-01# THEN [Profit] END)"
+    },
+    {
+      "id": "Calc!D17",
+      "sheet": "Calc",
+      "cell": "D17",
+      "name": "IF [B17] = 0 THEN 0 ELSE [C17] / [B17] …",
+      "kind": "calculated_field",
+      "excel_formula": "=IF(B17=0,0,C17/B17)",
+      "functions": [
+        "IF"
+      ],
+      "tableau_calculation": "IF [B17] = 0 THEN 0 ELSE [C17] / [B17] END",
+      "status": "unsupported",
+      "direct_dependencies": [],
+      "root_sources": [],
+      "depth": 0,
+      "paths": [],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!H17",
+      "sheet": "Calc",
+      "cell": "H17",
+      "name": "SUM(IF [SubCategory] = [G17] THEN [Sale…",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!G:G,G17)",
+      "functions": [
+        "SUMIFS"
+      ],
+      "tableau_calculation": "SUM(IF [SubCategory] = [G17] THEN [Sales] END)",
+      "status": "unsupported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:SubCategory",
+          "label": "SubCategory",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [SubCategory] = [G17] THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [SubCategory] = [G17] THEN [Sales] END)",
+          "SubCategory"
+        ]
+      ],
+      "used_by": [],
+      "generated": false,
+      "twb_field": null
+    },
+    {
+      "id": "Calc!B18",
+      "sheet": "Calc",
+      "cell": "B18",
+      "name": "SUM(IF [OrderDate] >= #2024-09-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!I:I,Data!B:B,\">=\"&DATE(2024,9,1),Data!B:B,\"<\"&DATE(2024,10,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Sales] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Sales",
+          "label": "Sales",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Sales] END)",
+          "Sales"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Sales] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Sales] END)"
+    },
+    {
+      "id": "Calc!C18",
+      "sheet": "Calc",
+      "cell": "C18",
+      "name": "SUM(IF [OrderDate] >= #2024-09-01# AND …",
+      "kind": "calculated_field",
+      "excel_formula": "=SUMIFS(Data!L:L,Data!B:B,\">=\"&DATE(2024,9,1),Data!B:B,\"<\"&DATE(2024,10,1))",
+      "functions": [
+        "SUMIFS",
+        "DATE"
+      ],
+      "tableau_calculation": "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Profit] END)",
+      "status": "supported",
+      "direct_dependencies": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "root_sources": [
+        {
+          "id": "col:Profit",
+          "label": "Profit",
+          "kind": "base_column"
+        },
+        {
+          "id": "col:OrderDate",
+          "label": "OrderDate",
+          "kind": "base_column"
+        }
+      ],
+      "depth": 0,
+      "paths": [
+        [
+          "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Profit] END)",
+          "Profit"
+        ],
+        [
+          "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Profit] END)",
+          "OrderDate"
+        ]
+      ],
+      "used_by": [],
+      "generated": true,
+      "twb_field": "SUM(IF [OrderDate] >= #2024-09-01# AND [OrderDate] < #2024-10-01# THEN [Profit] END)"
+    }
+  ],
+  "base_columns": [
+    {
+      "id": "col:OrderID",
+      "label": "OrderID",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:OrderDate",
+      "label": "OrderDate",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Region",
+      "label": "Region",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Segment",
+      "label": "Segment",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Category",
+      "label": "Category",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:SubCategory",
+      "label": "SubCategory",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Sales",
+      "label": "Sales",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Quantity",
+      "label": "Quantity",
+      "kind": "base_column"
+    },
+    {
+      "id": "col:Profit",
+      "label": "Profit",
+      "kind": "base_column"
+    }
+  ],
+  "twb_available": true,
+  "twb_name": "Sales_Dashboard.twb",
+  "twb_generated_count": 22,
+  "twb_measure_count": 4,
+  "twb_calc_field_count": 56
+}

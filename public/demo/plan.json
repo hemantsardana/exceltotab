@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "title": "Convert Executive Sales Performance Dashboard to Tableau",
+    "narrative": "Sales_Dashboard.xlsx is a five-sheet sales analytics workbook driven by a single 900-row transaction table (tblSales) on the Data sheet. The plan reproduces its eight native charts and 23 KPI tiles as Tableau worksheets, consolidates the source rows into one Hyper extract, translates the SUM/SUMIFS/COUNTA KPI formulas into Tableau calculated fields, and assembles everything into the Executive Sales Performance Dashboard packaged as a portable .twbx.",
+    "flow_steps": [
+      {
+        "step": 1,
+        "name": "Parse workbook",
+        "description": "Read all 5 sheets into the canonical IR: tables, charts, pivots, KPIs, formulas and slicers."
+      },
+      {
+        "step": 2,
+        "name": "Build data extract",
+        "description": "Load the 900-row tblSales table (plus chart data) into a Tableau .hyper extract with typed columns."
+      },
+      {
+        "step": 3,
+        "name": "Translate formulas",
+        "description": "Convert the Excel KPI formulas (SUM, SUMIFS, COUNTA, ratios) into Tableau calculated fields."
+      },
+      {
+        "step": 4,
+        "name": "Build worksheets",
+        "description": "Reproduce the 8 source charts and 23 KPI tiles 1:1 as 28 Tableau worksheets."
+      },
+      {
+        "step": 5,
+        "name": "Assemble dashboard",
+        "description": "Lay the worksheets into the Executive Sales Performance Dashboard zones with global filters."
+      },
+      {
+        "step": 6,
+        "name": "Package .twbx",
+        "description": "Bundle the workbook (.twb) and extract (.hyper) into a self-contained .twbx."
+      }
+    ],
+    "component_mappings": [
+      {
+        "component": "Transaction table",
+        "source": "Data!tblSales (A1:L901, 900 rows)",
+        "target": "Hyper extract + data source",
+        "rationale": "Single source of truth for every measure; loaded once and shared by all worksheets."
+      },
+      {
+        "component": "Stacked column chart",
+        "source": "Dashboard 'Sales by Region (Stacked by Category)'",
+        "target": "Bar worksheet (Region × Category)",
+        "rationale": "Native Excel chart reproduced faithfully as a stacked bar mark."
+      },
+      {
+        "component": "Combo charts (3)",
+        "source": "Sales/Profit vs Margin %, ETS forecasts",
+        "target": "Dual-axis line+bar worksheets",
+        "rationale": "Combo charts map to Tableau dual-axis worksheets; forecast series approximated with a trend model."
+      },
+      {
+        "component": "Doughnut chart",
+        "source": "'Sales Mix by Segment'",
+        "target": "Pie worksheet",
+        "rationale": "Doughnut/pie share the Pie mark in Tableau."
+      },
+      {
+        "component": "KPI tiles (23)",
+        "source": "Dashboard KPIs (B7, D7, F7…)",
+        "target": "23 KPI-card worksheets",
+        "rationale": "Each headline metric becomes a single-number worksheet."
+      },
+      {
+        "component": "SUM / SUMIFS / COUNTA",
+        "source": "KPI & Calc-sheet formulas",
+        "target": "Calculated fields",
+        "rationale": "Aggregations translate directly to Tableau SUM / conditional aggregates / COUNTD."
+      },
+      {
+        "component": "Slicers (4)",
+        "source": "Region, Category, Segment, Order Date slicers",
+        "target": "Global dashboard filters",
+        "rationale": "Slicers become interactive dashboard-level filters."
+      }
+    ],
+    "risks": [
+      {
+        "area": "Forecasting",
+        "severity": "warning",
+        "detail": "ETS / linear forecast series are computed by Excel and have no native equivalent; Tableau reproduces them with its built-in trend/forecast model.",
+        "mitigation": "Validate forecast values against the source, or replace with Tableau's forecast on the date axis."
+      },
+      {
+        "area": "Calculations",
+        "severity": "info",
+        "detail": "COUNTA(Data!A:A)-1 for the Orders KPI maps to COUNTD([OrderID]); flagged for review because the semantics differ subtly.",
+        "mitigation": "Confirm distinct-count is the intended order count."
+      },
+      {
+        "area": "Data",
+        "severity": "info",
+        "detail": "Whole-column references (Data!I:I) include the header row; the extract uses the typed table so totals match.",
+        "mitigation": "None required — handled by the table-scoped extract."
+      }
+    ]
+  }
+}
